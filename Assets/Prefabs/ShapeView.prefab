@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3311385657873108752}
   - component: {fileID: 3912899769662964118}
+  - component: {fileID: 4425246140715205261}
+  - component: {fileID: 153886430460411728}
   m_Layer: 5
   m_Name: ShapeView
   m_TagString: Untagged
@@ -51,3 +53,43 @@ MonoBehaviour:
   blockPrefab: {fileID: 6016024573344165548, guid: 91ead04822e7bf9488431a657872f10b, type: 3}
   blockSize: 50
   spacing: 8
+  dragScale: 2
+  dragOffset: {x: 0, y: 200}
+--- !u!222 &4425246140715205261
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7554995273548806613}
+  m_CullTransparentMesh: 1
+--- !u!114 &153886430460411728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7554995273548806613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
