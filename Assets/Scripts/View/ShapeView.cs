@@ -2,6 +2,7 @@ using BlockPuzzle.Core;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using System;
 
 namespace BlockPuzzle.View
 {
@@ -20,6 +21,8 @@ namespace BlockPuzzle.View
 
 
         public ShapeData Shape { get; private set; }
+        public event Action<ShapeView> Dragging;
+        public event Action<ShapeView> Dropped;
 
 
         private void Awake()
@@ -67,11 +70,12 @@ namespace BlockPuzzle.View
         public void OnDrag(PointerEventData eventData)
         {
             MoveTo(eventData);
+            Dragging?.Invoke(this);
         }
 
         public void OnEndDrag(PointerEventData eventData)
         {
-            ReturnHome();
+            Dropped?.Invoke(this);
         }
 
         public void ReturnHome()
@@ -79,6 +83,13 @@ namespace BlockPuzzle.View
             _rect.SetParent(_home);
             _rect.anchoredPosition = Vector2.zero;
             _rect.localScale = Vector3.one;
+        }
+
+        public Vector3 TopLeftCellCenter()
+        {
+            Rect area = _rect.rect;
+            Vector2 center = new Vector2(area.xMin + blockSize / 2f, area.yMax - blockSize / 2f);
+            return _rect.TransformPoint(center);
         }
 
         private void MoveTo(PointerEventData eventData)

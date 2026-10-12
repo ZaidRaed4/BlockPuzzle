@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace BlockPuzzle.Core
 {
@@ -23,6 +24,18 @@ namespace BlockPuzzle.Core
 
         public bool IsFilled(Vector2Int cell) => _filled[cell.x, cell.y];
 
+        public bool CanPlace(IReadOnlyList<Vector2Int> cells, Vector2Int origin)
+        {
+            foreach (Vector2Int cell in cells)
+            {
+                Vector2Int target = origin + cell;
+
+                if (!IsInside(target) || IsFilled(target))
+                    return false;
+            }
+
+            return true;
+        }
         public void Clear() => Array.Clear(_filled, 0, _filled.Length);
     }
 }

@@ -1,6 +1,7 @@
 using BlockPuzzle.Core;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 namespace BlockPuzzle.View
 {
@@ -10,8 +11,10 @@ namespace BlockPuzzle.View
         [SerializeField] private float cellSize = 110f;
         [SerializeField] private float spacing = 8f;
         [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.15f);
+        [SerializeField] private float previewAlpha = 0.5f;
 
         private Image[,] _cells;
+        private readonly List<Vector2Int> _previewCells = new List<Vector2Int>();
 
         public void Build(GridBoard grid)
         {
@@ -43,6 +46,40 @@ namespace BlockPuzzle.View
                     _cells[x, y] = cell;
                 }
             }
+        }
+        public Vector2Int WorldToCell(Vector3 worldPoint)
+        {
+            var rect = (RectTransform)transform;
+            Vector2 local = rect.InverseTransformPoint(worldPoint);
+            float step = cellSize + spacing;
+
+            int x = Mathf.FloorToInt((local.x - rect.rect.xMin) / step);
+            int y = Mathf.FloorToInt((rect.rect.yMax - local.y) / step);
+
+            return new Vector2Int(x, y);
+        }
+
+        public void ShowPreview(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Color color)
+        {
+            ClearPreview();
+
+            Color shadow = color;
+            shadow.a = previewAlpha;
+
+            foreach (Vector2Int cell in cells)
+            {
+                Vector2Int target = origin + cell;
+                _cells[target.x, target.y].color = shadow;
+                _previewCells.Add(target);
+            }
+        }
+
+        public void ClearPreview()
+        {
+            foreach (Vector2Int cell in _previewCells)
+                _cells[cell.x, cell.y].color = emptyColor;
+
+            _previewCells.Clear();
         }
     }
 }

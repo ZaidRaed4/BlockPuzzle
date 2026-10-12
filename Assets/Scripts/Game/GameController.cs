@@ -18,17 +18,40 @@ namespace BlockPuzzle.Game
         {
             _grid = new GridBoard();
             gridView.Build(_grid);
-            trayView.ShowShapes(PickRandomShapes());
+            SpawnShapes();
         }
 
         private ShapeData[] PickRandomShapes()
         {
             var picked = new ShapeData[ShapesPerTurn];
-
             for (int i = 0; i < picked.Length; i++)
                 picked[i] = shapes[Random.Range(0, shapes.Length)];
-
             return picked;
+        }
+
+        private void SpawnShapes()
+        {
+            foreach (ShapeView view in trayView.ShowShapes(PickRandomShapes()))
+            {
+                view.Dragging += OnShapeDragging;
+                view.Dropped += OnShapeDropped;
+            }
+        }
+
+        private void OnShapeDragging(ShapeView view)
+        {
+            Vector2Int origin = gridView.WorldToCell(view.TopLeftCellCenter());
+
+            if (_grid.CanPlace(view.Shape.Cells, origin))
+                gridView.ShowPreview(view.Shape.Cells, origin, view.Shape.Color);
+            else
+                gridView.ClearPreview();
+        }
+
+        private void OnShapeDropped(ShapeView view)
+        {
+            gridView.ClearPreview();
+            view.ReturnHome();
         }
     }
 }

@@ -9,15 +9,17 @@ namespace BlockPuzzle.View
         [SerializeField] private RectTransform[] slots;
         [SerializeField] private ShapeView shapeViewPrefab;
 
-        public void ShowShapes(IReadOnlyList<ShapeData> shapes)
+        public IReadOnlyList<ShapeView> ShowShapes(IReadOnlyList<ShapeData> shapes)
         {
             int count = Mathf.Min(slots.Length, shapes.Count);
-
+            var views = new List<ShapeView>();
             for (int i = 0; i < count; i++)
             {
                 ShapeView view = Instantiate(shapeViewPrefab, slots[i]);
                 view.Show(shapes[i]);
+                views.Add(view);
             }
+            return (views);
         }
     }
 }
