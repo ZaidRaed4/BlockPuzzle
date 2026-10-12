@@ -1,0 +1,29 @@
+using System;
+using UnityEngine;
+
+namespace BlockPuzzle.Core
+{
+    public class GridBoard
+    {
+        public const int DefaultSize = 8;
+        private readonly bool[,] _filled;
+        public int Size { get; }
+
+        public GridBoard(int size = DefaultSize)
+        {
+            if (size <= 0)
+                throw new ArgumentOutOfRangeException(nameof(size), "Grid size must be positive");
+
+            Size = size;
+            _filled = new bool[size, size];
+        }
+
+        public bool IsInside(Vector2Int cell) =>
+            cell.x >= 0 && cell.x < Size && cell.y >= 0 && cell.y < Size;
+
+        public bool IsFilled(Vector2Int cell) => _filled[cell.x, cell.y];
+
+        public void Clear() => Array.Clear(_filled, 0, _filled.Length);
+    }
+}
+
