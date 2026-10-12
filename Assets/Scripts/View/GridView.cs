@@ -90,6 +90,12 @@ namespace BlockPuzzle.View
                 _cells[target.x, target.y].color = color;
             }
         }
+
+        public void ClearCells(IReadOnlyList<Vector2Int> cells)
+        {
+            foreach (Vector2Int cell in cells)
+                _cells[cell.x, cell.y].color = emptyColor;
+        }
     }
 }
 

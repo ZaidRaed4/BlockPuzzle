@@ -60,6 +60,7 @@ namespace BlockPuzzle.Game
             if (_grid.TryPlace(view.Shape.Cells, origin))
             {
                 gridView.FillCells(view.Shape.Cells, origin, view.Shape.Color);
+                gridView.ClearCells(_grid.ClearFullLines());
                 Destroy(view.gameObject);
 
                 _shapesLeft--;

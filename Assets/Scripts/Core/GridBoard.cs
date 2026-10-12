@@ -51,6 +51,68 @@ namespace BlockPuzzle.Core
             return true;
         }
 
+         public IReadOnlyList<Vector2Int> ClearFullLines()
+        {
+            var fullRows = new List<int>();
+            var fullColumns = new List<int>();
+
+            for (int i = 0; i < Size; i++)
+            {
+                if (IsRowFull(i))
+                    fullRows.Add(i);
+
+                if (IsColumnFull(i))
+                    fullColumns.Add(i);
+            }
+
+            var cleared = new List<Vector2Int>();
+
+            foreach (int y in fullRows)
+            {
+                for (int x = 0; x < Size; x++)
+                    ClearCell(new Vector2Int(x, y), cleared);
+            }
+
+            foreach (int x in fullColumns)
+            {
+                for (int y = 0; y < Size; y++)
+                    ClearCell(new Vector2Int(x, y), cleared);
+            }
+
+            return cleared;
+        }
+
+        private bool IsRowFull(int y)
+        {
+            for (int x = 0; x < Size; x++)
+            {
+                if (!_filled[x, y])
+                    return false;
+            }
+
+            return true;
+        }
+
+        private bool IsColumnFull(int x)
+        {
+            for (int y = 0; y < Size; y++)
+            {
+                if (!_filled[x, y])
+                    return false;
+            }
+
+            return true;
+        }
+
+        private void ClearCell(Vector2Int cell, List<Vector2Int> cleared)
+        {
+            if (!_filled[cell.x, cell.y])
+                return;
+
+            _filled[cell.x, cell.y] = false;
+            cleared.Add(cell);
+        }
+
         public void Clear() => Array.Clear(_filled, 0, _filled.Length);
     }
 }
