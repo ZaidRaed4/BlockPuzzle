@@ -13,6 +13,7 @@ namespace BlockPuzzle.Game
         [SerializeField] private ShapeData[] shapes;
 
         private GridBoard _grid;
+        private int _shapesLeft;
 
         private void Start()
         {
@@ -31,7 +32,10 @@ namespace BlockPuzzle.Game
 
         private void SpawnShapes()
         {
-            foreach (ShapeView view in trayView.ShowShapes(PickRandomShapes()))
+            var views = trayView.ShowShapes(PickRandomShapes());
+            _shapesLeft = views.Count;
+
+            foreach (ShapeView view in views)
             {
                 view.Dragging += OnShapeDragging;
                 view.Dropped += OnShapeDropped;
@@ -57,6 +61,10 @@ namespace BlockPuzzle.Game
             {
                 gridView.FillCells(view.Shape.Cells, origin, view.Shape.Color);
                 Destroy(view.gameObject);
+
+                _shapesLeft--;
+                if (_shapesLeft == 0)
+                    SpawnShapes();
             }
             else
             {
