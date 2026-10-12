@@ -1,5 +1,6 @@
 using BlockPuzzle.Core;
 using BlockPuzzle.View;
+using UnityEditor;
 using UnityEngine;
 
 namespace BlockPuzzle.Game
@@ -11,14 +12,18 @@ namespace BlockPuzzle.Game
         [SerializeField] private GridView gridView;
         [SerializeField] private TrayView trayView;
         [SerializeField] private ShapeData[] shapes;
+        [SerializeField] private ScoreView scoreView;
 
         private GridBoard _grid;
         private int _shapesLeft;
+        private Score _score;
 
         private void Start()
         {
             _grid = new GridBoard();
             gridView.Build(_grid);
+            _score = new Score();
+            scoreView.Show(_score.Value, _score.Combo);
             SpawnShapes();
         }
 
@@ -60,7 +65,9 @@ namespace BlockPuzzle.Game
             if (_grid.TryPlace(view.Shape.Cells, origin))
             {
                 gridView.FillCells(view.Shape.Cells, origin, view.Shape.Color);
-                gridView.ClearCells(_grid.ClearFullLines());
+                gridView.ClearCells(_grid.ClearFullLines(out int lines));
+                _score.AddPlacement(view.Shape.Cells.Count, lines);
+                scoreView.Show(_score.Value, _score.Combo);
                 Destroy(view.gameObject);
 
                 _shapesLeft--;

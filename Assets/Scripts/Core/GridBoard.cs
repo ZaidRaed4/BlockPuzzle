@@ -51,7 +51,7 @@ namespace BlockPuzzle.Core
             return true;
         }
 
-         public IReadOnlyList<Vector2Int> ClearFullLines()
+        public IReadOnlyList<Vector2Int> ClearFullLines(out int lines)
         {
             var fullRows = new List<int>();
             var fullColumns = new List<int>();
@@ -65,6 +65,7 @@ namespace BlockPuzzle.Core
                     fullColumns.Add(i);
             }
 
+            lines = fullRows.Count + fullColumns.Count;
             var cleared = new List<Vector2Int>();
 
             foreach (int y in fullRows)
