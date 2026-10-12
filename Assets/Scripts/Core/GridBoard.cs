@@ -36,6 +36,21 @@ namespace BlockPuzzle.Core
 
             return true;
         }
+
+        public bool TryPlace(IReadOnlyList<Vector2Int> cells, Vector2Int origin)
+        {
+            if (!CanPlace(cells, origin))
+                return false;
+
+            foreach (Vector2Int cell in cells)
+            {
+                Vector2Int target = origin + cell;
+                _filled[target.x, target.y] = true;
+            }
+
+            return true;
+        }
+
         public void Clear() => Array.Clear(_filled, 0, _filled.Length);
     }
 }

@@ -51,7 +51,17 @@ namespace BlockPuzzle.Game
         private void OnShapeDropped(ShapeView view)
         {
             gridView.ClearPreview();
-            view.ReturnHome();
+            Vector2Int origin = gridView.WorldToCell(view.TopLeftCellCenter());
+
+            if (_grid.TryPlace(view.Shape.Cells, origin))
+            {
+                gridView.FillCells(view.Shape.Cells, origin, view.Shape.Color);
+                Destroy(view.gameObject);
+            }
+            else
+            {
+                view.ReturnHome();
+            }
         }
     }
 }

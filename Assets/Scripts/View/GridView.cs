@@ -47,7 +47,7 @@ namespace BlockPuzzle.View
                 }
             }
         }
-        public Vector2Int WorldToCell(Vector3 worldPoint)
+public Vector2Int WorldToCell(Vector3 worldPoint)
         {
             var rect = (RectTransform)transform;
             Vector2 local = rect.InverseTransformPoint(worldPoint);
@@ -80,6 +80,15 @@ namespace BlockPuzzle.View
                 _cells[cell.x, cell.y].color = emptyColor;
 
             _previewCells.Clear();
+        }
+
+        public void FillCells(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Color color)
+        {
+            foreach(Vector2Int cell in cells)
+            {
+                Vector2Int target = origin + cell;
+                _cells[target.x, target.y].color = color;
+            }
         }
     }
 }
