@@ -8,6 +8,7 @@ namespace BlockPuzzle.Game
     public class GameController : MonoBehaviour
     {
         private const int ShapesPerTurn = 3;
+        private const string HighScoreKey = "HighScore";
 
         [SerializeField] private StartView startView;
         [SerializeField] private GridView gridView;
@@ -20,11 +21,14 @@ namespace BlockPuzzle.Game
         private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
         private Score _score;
+        private int _highScore;
 
         private void Start()
         {
             _grid = new GridBoard();
             gridView.Build(_grid);
+            _highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
+            scoreView.ShowHighScore(_highScore);
             gameOverView.RestartClicked += StartGame;
             startView.PlayClicked += StartGame;
             startView.SettingsClicked += OnSettingsClicked;
@@ -108,6 +112,7 @@ namespace BlockPuzzle.Game
                 gridView.ClearCells(_grid.ClearFullLines(out int lines));
                 _score.AddPlacement(view.Shape.Cells.Count, lines);
                 scoreView.Show(_score.Value, _score.Combo);
+                UpdateHighScore();
                 _trayShapes.Remove(view);
                 Destroy(view.gameObject);
 
@@ -131,6 +136,17 @@ namespace BlockPuzzle.Game
         {
             soundPlayer.SoundOn = !soundPlayer.SoundOn;
             settingsView.ShowSound(soundPlayer.SoundOn);
+        }
+
+        private void UpdateHighScore()
+        {
+            if (_score.Value <= _highScore)
+                return;
+
+            _highScore = _score.Value;
+            PlayerPrefs.SetInt(HighScoreKey, _highScore);
+            PlayerPrefs.Save();
+            scoreView.ShowHighScore(_highScore);
         }
     }
 }
