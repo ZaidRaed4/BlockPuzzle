@@ -570,6 +570,7 @@ MonoBehaviour:
   cellPrefab: {fileID: 6016024573344165548, guid: 91ead04822e7bf9488431a657872f10b, type: 3}
   cellSize: 110
   spacing: 8
+  emptySprite: {fileID: 0}
   emptyColor: {r: 1, g: 1, b: 1, a: 0.21960784}
   previewAlpha: 0.5
 --- !u!1 &353695797
@@ -1056,7 +1057,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: /Block lsiy
+  m_text: Block out
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

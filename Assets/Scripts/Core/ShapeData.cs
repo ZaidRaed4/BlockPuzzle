@@ -8,12 +8,10 @@ namespace BlockPuzzle.Core
     public class ShapeData : ScriptableObject
     {
         [SerializeField, TextArea(3, 6)] private string pattern = "X";
-        [SerializeField] private Color color = Color.white;
 
         private readonly List<Vector2Int> _cells = new List<Vector2Int>();
 
         public IReadOnlyList<Vector2Int> Cells => _cells;
-        public Color Color => color;
         public int Width { get; private set; }
         public int Height { get; private set; }
 

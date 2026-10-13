@@ -87,7 +87,7 @@ namespace BlockPuzzle.Game
             Vector2Int origin = gridView.WorldToCell(view.TopLeftCellCenter());
 
             if (_grid.CanPlace(view.Shape.Cells, origin))
-                gridView.ShowPreview(view.Shape.Cells, origin, view.Shape.Color);
+                gridView.ShowPreview(view.Shape.Cells, origin, view.BlockSprite);
             else
                 gridView.ClearPreview();
         }
@@ -99,7 +99,7 @@ namespace BlockPuzzle.Game
 
             if (_grid.TryPlace(view.Shape.Cells, origin))
             {
-                gridView.FillCells(view.Shape.Cells, origin, view.Shape.Color);
+                gridView.FillCells(view.Shape.Cells, origin, view.BlockSprite);
                 gridView.ClearCells(_grid.ClearFullLines(out int lines));
                 _score.AddPlacement(view.Shape.Cells.Count, lines);
                 scoreView.Show(_score.Value, _score.Combo);

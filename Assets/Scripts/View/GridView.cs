@@ -1,7 +1,7 @@
 using BlockPuzzle.Core;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 namespace BlockPuzzle.View
 {
@@ -10,6 +10,7 @@ namespace BlockPuzzle.View
         [SerializeField] private Image cellPrefab;
         [SerializeField] private float cellSize = 110f;
         [SerializeField] private float spacing = 8f;
+        [SerializeField] private Sprite emptySprite;
         [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.15f);
         [SerializeField] private float previewAlpha = 0.5f;
 
@@ -34,7 +35,7 @@ namespace BlockPuzzle.View
                 {
                     Image cell = Instantiate(cellPrefab, rect);
                     cell.name = $"Cell {x},{y}";
-                    cell.color = emptyColor;
+                    SetEmpty(cell);
 
                     RectTransform cellRect = cell.rectTransform;
                     cellRect.anchorMin = topLeft;
@@ -59,17 +60,14 @@ namespace BlockPuzzle.View
             return new Vector2Int(x, y);
         }
 
-        public void ShowPreview(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Color color)
+        public void ShowPreview(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Sprite sprite)
         {
             ClearPreview();
-
-            Color shadow = color;
-            shadow.a = previewAlpha;
 
             foreach (Vector2Int cell in cells)
             {
                 Vector2Int target = origin + cell;
-                _cells[target.x, target.y].color = shadow;
+                SetBlock(_cells[target.x, target.y], sprite, previewAlpha);
                 _previewCells.Add(target);
             }
         }
@@ -77,32 +75,44 @@ namespace BlockPuzzle.View
         public void ClearPreview()
         {
             foreach (Vector2Int cell in _previewCells)
-                _cells[cell.x, cell.y].color = emptyColor;
+                SetEmpty(_cells[cell.x, cell.y]);
 
             _previewCells.Clear();
         }
 
-        public void FillCells(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Color color)
+        public void FillCells(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Sprite sprite)
         {
             foreach (Vector2Int cell in cells)
             {
                 Vector2Int target = origin + cell;
-                _cells[target.x, target.y].color = color;
+                SetBlock(_cells[target.x, target.y], sprite, 1f);
             }
         }
 
         public void ClearCells(IReadOnlyList<Vector2Int> cells)
         {
             foreach (Vector2Int cell in cells)
-                _cells[cell.x, cell.y].color = emptyColor;
+                SetEmpty(_cells[cell.x, cell.y]);
         }
 
         public void ClearAllCells()
         {
             foreach (Image cell in _cells)
-                cell.color = emptyColor;
+                SetEmpty(cell);
 
             _previewCells.Clear();
+        }
+
+        private void SetBlock(Image cell, Sprite sprite, float alpha)
+        {
+            cell.sprite = sprite;
+            cell.color = new Color(1f, 1f, 1f, alpha);
+        }
+
+        private void SetEmpty(Image cell)
+        {
+            cell.sprite = emptySprite;
+            cell.color = emptyColor;
         }
     }
 }
