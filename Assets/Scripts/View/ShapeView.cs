@@ -9,6 +9,7 @@ namespace BlockPuzzle.View
     public class ShapeView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField] private Image blockPrefab;
+        [SerializeField] private Sprite[] blockSprites;
         [SerializeField] private float blockSize = 60f;
         [SerializeField] private float spacing = 4f;
         [SerializeField] private float dragScale = 2f;
@@ -21,6 +22,7 @@ namespace BlockPuzzle.View
 
 
         public ShapeData Shape { get; private set; }
+        public Sprite BlockSprite { get; private set; }
         public event Action<ShapeView> Dragging;
         public event Action<ShapeView> Dropped;
 
@@ -38,6 +40,7 @@ namespace BlockPuzzle.View
         public void Show(ShapeData shape)
         {
             Shape = shape;
+            BlockSprite = blockSprites[UnityEngine.Random.Range(0, blockSprites.Length)];
 
             float step = blockSize + spacing;
             var rect = (RectTransform)transform;
@@ -46,9 +49,9 @@ namespace BlockPuzzle.View
             Vector2 topLeft = new Vector2(0f, 1f);
 
             foreach (Vector2Int cell in shape.Cells)
-            {
+            {   
                 Image block = Instantiate(blockPrefab, rect);
-                block.color = shape.Color;
+                block.sprite = BlockSprite;
 
                 RectTransform blockRect = block.rectTransform;
                 blockRect.anchorMin = topLeft;

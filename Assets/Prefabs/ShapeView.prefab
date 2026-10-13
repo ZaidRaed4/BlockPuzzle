@@ -51,6 +51,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockPuzzle.View.ShapeView
   blockPrefab: {fileID: 6016024573344165548, guid: 91ead04822e7bf9488431a657872f10b, type: 3}
+  blockSprites:
+  - {fileID: 21300000, guid: b1be34d14059af24c85d4a7842e8fb02, type: 3}
+  - {fileID: 21300000, guid: 39c0f9cbab0856e4fa8941de909e8066, type: 3}
+  - {fileID: 21300000, guid: 27841616431f4f740a9eac07ddcf3c5d, type: 3}
+  - {fileID: 21300000, guid: 63051852b6027d74aab39cd6516135a0, type: 3}
   blockSize: 50
   spacing: 8
   dragScale: 2
