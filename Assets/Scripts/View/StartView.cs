@@ -7,16 +7,20 @@ namespace BlockPuzzle.View
     public class StartView : MonoBehaviour
     {
         [SerializeField] private Button playButton;
+        [SerializeField] private Button settingsButton;
 
         public event Action PlayClicked;
+        public event Action SettingsClicked;
 
         private void Awake()
         {
             playButton.onClick.AddListener(OnPlayButton);
+            settingsButton.onClick.AddListener(OnSettingsButton);
         }
 
         public void Show()
         {
+            gameObject.SetActive(true);
             gameObject.SetActive(true);
         }
 
@@ -28,6 +32,10 @@ namespace BlockPuzzle.View
         private void OnPlayButton()
         {
             PlayClicked?.Invoke();
+        }
+        private void OnSettingsButton()
+        {
+            SettingsClicked?.Invoke();
         }
     }
 }
