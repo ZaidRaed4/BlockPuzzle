@@ -96,6 +96,14 @@ namespace BlockPuzzle.View
             foreach (Vector2Int cell in cells)
                 _cells[cell.x, cell.y].color = emptyColor;
         }
+
+        public void ClearAllCells()
+        {
+            foreach (Image cell in _cells)
+                cell.color = emptyColor;
+
+            _previewCells.Clear();
+        }
     }
 }
 

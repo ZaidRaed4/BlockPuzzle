@@ -37,6 +37,20 @@ namespace BlockPuzzle.Core
             return true;
         }
 
+        public bool CanPlaceAnywhere(IReadOnlyList<Vector2Int> cells)
+        {
+            for (int y = 0; y < Size; y++)
+            {
+                for (int x = 0; x < Size; x++)
+                {
+                    if (CanPlace(cells, new Vector2Int(x, y)))
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
         public bool TryPlace(IReadOnlyList<Vector2Int> cells, Vector2Int origin)
         {
             if (!CanPlace(cells, origin))

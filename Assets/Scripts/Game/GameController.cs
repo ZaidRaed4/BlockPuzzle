@@ -1,7 +1,7 @@
 using BlockPuzzle.Core;
 using BlockPuzzle.View;
-using UnityEditor;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace BlockPuzzle.Game
 {
@@ -9,22 +9,48 @@ namespace BlockPuzzle.Game
     {
         private const int ShapesPerTurn = 3;
 
+        [SerializeField] private StartView startView;
         [SerializeField] private GridView gridView;
         [SerializeField] private TrayView trayView;
-        [SerializeField] private ShapeData[] shapes;
         [SerializeField] private ScoreView scoreView;
+        [SerializeField] private GameOverView gameOverView;
+        [SerializeField] private ShapeData[] shapes;
 
+        private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
-        private int _shapesLeft;
         private Score _score;
 
         private void Start()
         {
             _grid = new GridBoard();
             gridView.Build(_grid);
+            gameOverView.RestartClicked += StartGame;
+            startView.PlayClicked += StartGame;
+
+            gameOverView.Hide();
+            startView.Show();
+        }
+
+        private void StartGame()
+        {
+            _grid.Clear();
+            gridView.ClearAllCells();
+
             _score = new Score();
             scoreView.Show(_score.Value, _score.Combo);
+
+            ClearTray();
             SpawnShapes();
+            gameOverView.Hide();
+            startView.Hide();
+        }
+
+        private void ClearTray()
+        {
+            foreach (ShapeView view in _trayShapes)
+                Destroy(view.gameObject);
+
+            _trayShapes.Clear();
         }
 
         private ShapeData[] PickRandomShapes()
@@ -37,14 +63,23 @@ namespace BlockPuzzle.Game
 
         private void SpawnShapes()
         {
-            var views = trayView.ShowShapes(PickRandomShapes());
-            _shapesLeft = views.Count;
-
-            foreach (ShapeView view in views)
+            foreach (ShapeView view in trayView.ShowShapes(PickRandomShapes()))
             {
                 view.Dragging += OnShapeDragging;
                 view.Dropped += OnShapeDropped;
+                _trayShapes.Add(view);
             }
+        }
+
+        private bool AnyShapeFits()
+        {
+            foreach (ShapeView view in _trayShapes)
+            {
+                if (_grid.CanPlaceAnywhere(view.Shape.Cells))
+                    return true;
+            }
+
+            return false;
         }
 
         private void OnShapeDragging(ShapeView view)
@@ -68,11 +103,14 @@ namespace BlockPuzzle.Game
                 gridView.ClearCells(_grid.ClearFullLines(out int lines));
                 _score.AddPlacement(view.Shape.Cells.Count, lines);
                 scoreView.Show(_score.Value, _score.Combo);
+                _trayShapes.Remove(view);
                 Destroy(view.gameObject);
 
-                _shapesLeft--;
-                if (_shapesLeft == 0)
+                if (_trayShapes.Count == 0)
                     SpawnShapes();
+
+                if (!AnyShapeFits())
+                    gameOverView.Show(_score.Value);
             }
             else
             {
