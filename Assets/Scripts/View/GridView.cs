@@ -13,10 +13,25 @@ namespace BlockPuzzle.View
         [SerializeField] private Sprite emptySprite;
         [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.15f);
         [SerializeField] private float previewAlpha = 0.5f;
+        [SerializeField] private Color glowDimColor = new Color(0.6f, 0.6f, 0.6f, 1f);
+        [SerializeField] private float glowSpeed = 8f;
 
         private Image[,] _cells;
         private readonly List<Vector2Int> _previewCells = new List<Vector2Int>();
         private readonly Dictionary<Vector2Int, Sprite> _highlightedCells = new Dictionary<Vector2Int, Sprite>();
+        private readonly List<Vector2Int> _glowCells = new List<Vector2Int>();
+
+        private void LateUpdate()
+        {
+            if (_glowCells.Count == 0)
+                return;
+
+            float t = (Mathf.Sin(Time.time * glowSpeed) + 1f) / 2f;
+            Color color = Color.Lerp(glowDimColor, Color.white, t);
+
+            foreach (Vector2Int cell in _glowCells)
+                _cells[cell.x, cell.y].color = color;
+        }
 
         public void Build(GridBoard grid)
         {
@@ -80,6 +95,7 @@ namespace BlockPuzzle.View
                     _highlightedCells[cell] = image.sprite;
 
                 SetBlock(image, sprite, 1f);
+                _glowCells.Add(cell);
             }
         }
 
@@ -93,6 +109,7 @@ namespace BlockPuzzle.View
 
             _previewCells.Clear();
             _highlightedCells.Clear();
+            _glowCells.Clear();
         }
 
         public void FillCells(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Sprite sprite)
@@ -117,6 +134,7 @@ namespace BlockPuzzle.View
 
             _previewCells.Clear();
             _highlightedCells.Clear();
+            _glowCells.Clear();
         }
 
         private void SetBlock(Image cell, Sprite sprite, float alpha)
