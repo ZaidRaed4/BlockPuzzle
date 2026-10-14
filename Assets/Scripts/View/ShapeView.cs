@@ -6,7 +6,7 @@ using System;
 
 namespace BlockPuzzle.View
 {
-    public class ShapeView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    public class ShapeView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField] private Image blockPrefab;
         [SerializeField] private Sprite[] blockSprites;
@@ -14,11 +14,13 @@ namespace BlockPuzzle.View
         [SerializeField] private float spacing = 4f;
         [SerializeField] private float dragScale = 2f;
         [SerializeField] private Vector2 dragOffset = new Vector2(0f, 200f);
+        [SerializeField] private float dragSpeed = 1.3f;
 
 
         private RectTransform _rect;
         private Canvas _canvas;
         private Transform _home;
+        private Vector2 _pressPoint;
 
 
         public ShapeData Shape { get; private set; }
@@ -62,20 +64,28 @@ namespace BlockPuzzle.View
             }
         }
 
-        public void OnBeginDrag(PointerEventData eventData)
+
+        public void OnPointerDown(PointerEventData eventData)
         {
             _home = _rect.parent;
             _rect.SetParent(_canvas.transform);
             _rect.localScale = Vector3.one * dragScale;
-            MoveTo(eventData);
+            _pressPoint = ScreenToCanvas(eventData);
+            _rect.anchoredPosition = _pressPoint + dragOffset;
         }
 
         public void OnDrag(PointerEventData eventData)
         {
-            MoveTo(eventData);
+            Vector2 moved = ScreenToCanvas(eventData) - _pressPoint;
+            _rect.anchoredPosition = _pressPoint + dragOffset + moved * dragSpeed;
             Dragging?.Invoke(this);
         }
 
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            if (!eventData.dragging)
+                ReturnHome();
+        }
         public void OnEndDrag(PointerEventData eventData)
         {
             Dropped?.Invoke(this);
@@ -95,14 +105,14 @@ namespace BlockPuzzle.View
             return _rect.TransformPoint(center);
         }
 
-        private void MoveTo(PointerEventData eventData)
+        private Vector2 ScreenToCanvas(PointerEventData eventData)
         {
             var canvasRect = (RectTransform)_canvas.transform;
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 canvasRect, eventData.position, eventData.pressEventCamera, out Vector2 point);
 
-            _rect.anchoredPosition = point + dragOffset;
+            return point;
         }
 
     }
