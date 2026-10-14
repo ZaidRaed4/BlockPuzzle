@@ -18,6 +18,8 @@ namespace BlockPuzzle.Game
         [SerializeField] private ShapeData[] shapes;
         [SerializeField] private SoundPlayer soundPlayer;
         [SerializeField] private SettingsView settingsView;
+        [SerializeField] private PauseView pauseView;
+
         private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
         private Score _score;
@@ -33,6 +35,8 @@ namespace BlockPuzzle.Game
             startView.PlayClicked += StartGame;
             startView.SettingsClicked += OnSettingsClicked;
             settingsView.SoundClicked += OnSoundClicked;
+            pauseView.RestartClicked += StartGame;
+            pauseView.HomeClicked += GoHome;
 
             gameOverView.Hide();
             settingsView.Hide();
@@ -51,6 +55,7 @@ namespace BlockPuzzle.Game
             SpawnShapes();
             gameOverView.Hide();
             startView.Hide();
+            pauseView.Hide();
         }
 
         private void ClearTray()
@@ -127,6 +132,7 @@ namespace BlockPuzzle.Game
                 view.ReturnHome();
             }
         }
+
         private void OnSettingsClicked()
         {
             settingsView.Show(soundPlayer.SoundOn);
@@ -136,6 +142,12 @@ namespace BlockPuzzle.Game
         {
             soundPlayer.SoundOn = !soundPlayer.SoundOn;
             settingsView.ShowSound(soundPlayer.SoundOn);
+        }
+
+        private void GoHome()
+        {
+            pauseView.Hide();
+            startView.Show();
         }
 
         private void UpdateHighScore()
