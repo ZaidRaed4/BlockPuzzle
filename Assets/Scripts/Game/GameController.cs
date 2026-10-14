@@ -100,7 +100,10 @@ namespace BlockPuzzle.Game
             Vector2Int origin = gridView.WorldToCell(view.TopLeftCellCenter());
 
             if (_grid.CanPlace(view.Shape.Cells, origin))
-                gridView.ShowPreview(view.Shape.Cells, origin, view.BlockSprite);
+            {
+                IReadOnlyList<Vector2Int> clearCells = _grid.CellsClearedBy(view.Shape.Cells, origin);
+                gridView.ShowPreview(view.Shape.Cells, origin, view.BlockSprite, clearCells);
+            } 
             else
                 gridView.ClearPreview();
         }

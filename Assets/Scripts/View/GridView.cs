@@ -16,6 +16,7 @@ namespace BlockPuzzle.View
 
         private Image[,] _cells;
         private readonly List<Vector2Int> _previewCells = new List<Vector2Int>();
+        private readonly Dictionary<Vector2Int, Sprite> _highlightedCells = new Dictionary<Vector2Int, Sprite>();
 
         public void Build(GridBoard grid)
         {
@@ -60,7 +61,7 @@ namespace BlockPuzzle.View
             return new Vector2Int(x, y);
         }
 
-        public void ShowPreview(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Sprite sprite)
+        public void ShowPreview(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Sprite sprite, IReadOnlyList<Vector2Int> clearCells)
         {
             ClearPreview();
 
@@ -70,6 +71,16 @@ namespace BlockPuzzle.View
                 SetBlock(_cells[target.x, target.y], sprite, previewAlpha);
                 _previewCells.Add(target);
             }
+
+            foreach(Vector2Int cell in clearCells)
+            {
+                Image image = _cells[cell.x, cell.y];
+
+                if (!_previewCells.Contains(cell))
+                    _highlightedCells[cell] = image.sprite;
+
+                SetBlock(image, sprite, 1f);
+            }
         }
 
         public void ClearPreview()
@@ -77,7 +88,11 @@ namespace BlockPuzzle.View
             foreach (Vector2Int cell in _previewCells)
                 SetEmpty(_cells[cell.x, cell.y]);
 
+            foreach (KeyValuePair<Vector2Int, Sprite> pair in _highlightedCells)
+                SetBlock(_cells[pair.Key.x, pair.Key.y], pair.Value, 1f);
+
             _previewCells.Clear();
+            _highlightedCells.Clear();
         }
 
         public void FillCells(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Sprite sprite)
@@ -101,6 +116,7 @@ namespace BlockPuzzle.View
                 SetEmpty(cell);
 
             _previewCells.Clear();
+            _highlightedCells.Clear();
         }
 
         private void SetBlock(Image cell, Sprite sprite, float alpha)

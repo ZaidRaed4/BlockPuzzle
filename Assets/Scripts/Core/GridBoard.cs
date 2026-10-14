@@ -56,21 +56,39 @@ namespace BlockPuzzle.Core
             if (!CanPlace(cells, origin))
                 return false;
 
-            foreach (Vector2Int cell in cells)
-            {
-                Vector2Int target = origin + cell;
-                _filled[target.x, target.y] = true;
-            }
-
+            SetCells(cells, origin, true);
             return true;
+        }
+
+        public IReadOnlyList<Vector2Int> CellsClearedBy(IReadOnlyList<Vector2Int> cells, Vector2Int origin)
+        {
+            if (!CanPlace(cells, origin))
+                return new List<Vector2Int>();
+
+            SetCells(cells, origin, true);
+            List<Vector2Int> cleared = FullLineCells(out _);
+            SetCells(cells, origin, false);
+
+            return cleared;
         }
 
         public IReadOnlyList<Vector2Int> ClearFullLines(out int lines)
         {
+            List<Vector2Int> cleared = FullLineCells(out lines);
+
+            foreach (Vector2Int cell in cleared)
+                _filled[cell.x, cell.y] = false;
+
+            return cleared;
+        }
+
+
+        private List<Vector2Int> FullLineCells(out int lines)
+        {
             var fullRows = new List<int>();
             var fullColumns = new List<int>();
 
-            for (int i = 0; i < Size; i++)
+            for(int i = 0; i< Size; i++)
             {
                 if (IsRowFull(i))
                     fullRows.Add(i);
@@ -80,21 +98,23 @@ namespace BlockPuzzle.Core
             }
 
             lines = fullRows.Count + fullColumns.Count;
-            var cleared = new List<Vector2Int>();
+            var cells = new List<Vector2Int>();
 
-            foreach (int y in fullRows)
+            foreach(int y in fullRows)
             {
                 for (int x = 0; x < Size; x++)
-                    ClearCell(new Vector2Int(x, y), cleared);
+                    cells.Add(new Vector2Int(x, y));
             }
 
-            foreach (int x in fullColumns)
+            foreach(int x in fullColumns)
             {
                 for (int y = 0; y < Size; y++)
-                    ClearCell(new Vector2Int(x, y), cleared);
+                {
+                    if (!fullRows.Contains(y))
+                        cells.Add(new Vector2Int(x, y));
+                }
             }
-
-            return cleared;
+            return cells;
         }
 
         private bool IsRowFull(int y)
@@ -119,13 +139,13 @@ namespace BlockPuzzle.Core
             return true;
         }
 
-        private void ClearCell(Vector2Int cell, List<Vector2Int> cleared)
+        private void SetCells(IReadOnlyList<Vector2Int> cells, Vector2Int origin, bool filled)
         {
-            if (!_filled[cell.x, cell.y])
-                return;
-
-            _filled[cell.x, cell.y] = false;
-            cleared.Add(cell);
+            foreach (Vector2Int cell in cells)
+            {
+                Vector2Int target = origin + cell;
+                _filled[target.x, target.y] = filled;
+            }
         }
 
         public void Clear() => Array.Clear(_filled, 0, _filled.Length);
