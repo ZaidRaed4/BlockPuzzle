@@ -117,7 +117,7 @@ namespace BlockPuzzle.Game
             {
                 gridView.FillCells(view.Shape.Cells, origin, view.BlockSprite);
                 soundPlayer.PlayPlace();
-                gridView.ClearCells(_grid.ClearFullLines(out int lines));
+                gridView.ClearCells(_grid.ClearFullLines(out int lines), origin);
                 _score.AddPlacement(view.Shape.Cells.Count, lines);
                 scoreView.Show(_score.Value, _score.Combo);
                 UpdateHighScore();

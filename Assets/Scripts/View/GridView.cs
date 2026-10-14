@@ -1,4 +1,5 @@
 using BlockPuzzle.Core;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,9 @@ namespace BlockPuzzle.View
         [SerializeField] private float previewAlpha = 0.5f;
         [SerializeField] private Color glowDimColor = new Color(0.6f, 0.6f, 0.6f, 1f);
         [SerializeField] private float glowSpeed = 8f;
+        [SerializeField] private float clearDuration = 0.3f;
+        [SerializeField] private float clearStagger = 0.03f;
+        [SerializeField] private AnimationCurve clearScale = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
 
         private Image[,] _cells;
         private readonly List<Vector2Int> _previewCells = new List<Vector2Int>();
@@ -121,10 +125,42 @@ namespace BlockPuzzle.View
             }
         }
 
-        public void ClearCells(IReadOnlyList<Vector2Int> cells)
+        public void ClearCells(IReadOnlyList<Vector2Int> cells, Vector2Int from)
         {
             foreach (Vector2Int cell in cells)
-                SetEmpty(_cells[cell.x, cell.y]);
+            {
+                Image image = _cells[cell.x, cell.y];
+                int distance = Mathf.Abs(cell.x - from.x) + Mathf.Abs(cell.y - from.y);
+                StartCoroutine(PlayClearEffect(CreateClearEffect(image), distance * clearStagger));
+                SetEmpty(image);
+            }
+        }
+
+        private Image CreateClearEffect(Image cell)
+        {
+            Image effect = Instantiate(cell, transform);
+            effect.name = "ClearEffect";
+
+            RectTransform rect = effect.rectTransform;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition += new Vector2(cellSize / 2f, -cellSize / 2f);
+
+            return effect;
+        }
+
+        private IEnumerator PlayClearEffect(Image effect, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+
+            for (float time = 0f; time < clearDuration; time += Time.deltaTime)
+            {
+                float t = time / clearDuration;
+                effect.rectTransform.localScale = Vector3.one * clearScale.Evaluate(t);
+                effect.color = new Color(1f, 1f, 1f, 1f - t);
+                yield return null;
+            }
+
+            Destroy(effect.gameObject);
         }
 
         public void ClearAllCells()
