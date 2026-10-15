@@ -10,21 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6bb07942ecabc02499fe8f1bdb7ed07d, type: 3}
-  m_Name: HUGE BLOCK
+  m_Name: ZH
   m_EditorClassIdentifier: Assembly-CSharp::BlockPuzzle.Core.ShapeData
-  pattern: 'XXXXXX
-
-    XXXXXX
-
-    XXXXXX
-
-    XXXXXX
-
-    XXXXXX
-
-    XXXXXX
-
-    XXXXXX
-
-    XXXXXX'
-  color: {r: 1, g: 1, b: 1, a: 1}
+  pattern: "XX\n  XX"

@@ -31,11 +31,11 @@ namespace BlockPuzzle.Game
             gridView.Build(_grid);
             _highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
             scoreView.ShowHighScore(_highScore);
-            gameOverView.RestartClicked += StartGame;
             startView.PlayClicked += StartGame;
+            gameOverView.RestartClicked += StartGame;
+            pauseView.RestartClicked += StartGame;
             startView.SettingsClicked += OnSettingsClicked;
             settingsView.SoundClicked += OnSoundClicked;
-            pauseView.RestartClicked += StartGame;
             pauseView.HomeClicked += GoHome;
 
             gameOverView.Hide();
