@@ -163,6 +163,37 @@ namespace BlockPuzzle.View
             Destroy(effect.gameObject);
         }
 
+        public Sprite[,] GetSprites()
+        {
+            int size = _cells.GetLength(0);
+            var sprites = new Sprite[size, size];
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                    sprites[x, y] = _cells[x, y].sprite;
+            }
+
+            return sprites;
+        }
+
+        public void SetSprites(Sprite[,] sprites)
+        {
+            ClearPreview();
+            int size = _cells.GetLength(0);
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    if (sprites[x, y] == emptySprite)
+                        SetEmpty(_cells[x, y]);
+                    else
+                        SetBlock(_cells[x, y], sprites[x, y], 1f);
+                }
+            }
+        }
+
         public void ClearAllCells()
         {
             foreach (Image cell in _cells)

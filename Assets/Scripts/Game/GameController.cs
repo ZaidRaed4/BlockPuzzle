@@ -11,9 +11,10 @@ namespace BlockPuzzle.Game
         private const string HighScoreKey = "HighScore";
         private const string CoinsKey = "Coins";
         private const int StartCoins = 100;
-        private const int CoinsPerLine = 5;
-        private const int RerollPrice = 40;
-        private const int HintPrice = 50;
+        private const int CoinsPerLine = 100;
+        private const int RerollPrice = 1;
+        private const int HintPrice = 1;
+        private const int UndoPrice = 1;
 
         [SerializeField] private StartView startView;
         [SerializeField] private GridView gridView;
@@ -26,12 +27,14 @@ namespace BlockPuzzle.Game
         [SerializeField] private PauseView pauseView;
         [SerializeField] private PowerUpButton rerollButton;
         [SerializeField] private PowerUpButton hintButton;
+        [SerializeField] private PowerUpButton undoButton;
 
         private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
         private Score _score;
         private int _highScore;
         private Bank _bank;
+        private LastMove _lastMove;
 
         private void Start()
         {
@@ -49,6 +52,9 @@ namespace BlockPuzzle.Game
             
             hintButton.ShowPrice(HintPrice);
             hintButton.Clicked += OnHintClicked;
+
+            undoButton.ShowPrice(UndoPrice);
+            undoButton.Clicked += OnUndoClicked;
 
             startView.PlayClicked += StartGame;
             gameOverView.RestartClicked += StartGame;
@@ -71,8 +77,10 @@ namespace BlockPuzzle.Game
             _score = new Score();
             scoreView.Show(_score.Value, _score.Combo);
 
+            ClearLastMove();
             ClearTray();
             SpawnShapes();
+
             gameOverView.Hide();
             startView.Hide();
             pauseView.Hide();
@@ -133,6 +141,14 @@ namespace BlockPuzzle.Game
             gridView.ClearPreview();
             Vector2Int origin = gridView.WorldToCell(view.TopLeftCellCenter());
 
+            var move = new LastMove
+            {
+                Grid = _grid.Copy(),
+                Score = _score.Copy(),
+                Sprites = gridView.GetSprites(),
+                Shape = view
+            };
+
             if (_grid.TryPlace(view.Shape.Cells, origin))
             {
                 gridView.FillCells(view.Shape.Cells, origin, view.BlockSprite);
@@ -149,9 +165,12 @@ namespace BlockPuzzle.Game
                 }
 
                 _trayShapes.Remove(view);
-                Destroy(view.gameObject);
+                view.gameObject.SetActive(false);
+                ClearLastMove();
+                move.NewShapes = _trayShapes.Count == 0;
+                _lastMove = move;
 
-                if (_trayShapes.Count == 0)
+                if (move.NewShapes)
                     SpawnShapes();
 
                 if (!AnyShapeFits())
@@ -205,6 +224,7 @@ namespace BlockPuzzle.Game
 
             UpdateCoins();
             gridView.ClearPreview();
+            ClearLastMove();
             ClearTray();
             SpawnShapes();
 
@@ -234,6 +254,35 @@ namespace BlockPuzzle.Game
             UpdateCoins();
             IReadOnlyList<Vector2Int> clearCells = _grid.CellsClearedBy(bestView.Shape.Cells, bestOrigin);
             gridView.ShowPreview(bestView.Shape.Cells, bestOrigin, bestView.BlockSprite, clearCells);
+        }
+
+        private void OnUndoClicked()
+        {
+            if (_lastMove == null || !_bank.TrySpend(UndoPrice))
+                return;
+
+            UpdateCoins();
+            _grid = _lastMove.Grid;
+            _score = _lastMove.Score;
+            gridView.SetSprites(_lastMove.Sprites);
+            scoreView.Show(_score.Value, _score.Combo);
+
+            if (_lastMove.NewShapes)
+                ClearTray();
+
+            _lastMove.Shape.gameObject.SetActive(true);
+            _lastMove.Shape.ReturnHome();
+            _trayShapes.Add(_lastMove.Shape);
+            _lastMove = null;
+        }
+
+        private void ClearLastMove()
+        {
+            if (_lastMove == null)
+                return;
+
+            Destroy(_lastMove.Shape.gameObject);
+            _lastMove = null;
         }
     }
 }

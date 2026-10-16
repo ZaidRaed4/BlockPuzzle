@@ -19,6 +19,13 @@ namespace BlockPuzzle.Core
             _filled = new bool[size, size];
         }
 
+        public GridBoard Copy()
+        {
+            var copy = new GridBoard(Size);
+            Array.Copy(_filled, copy._filled, _filled.Length);
+            return copy;
+        }
+
         public bool IsInside(Vector2Int cell) =>
             cell.x >= 0 && cell.x < Size && cell.y >= 0 && cell.y < Size;
 

@@ -29,5 +29,7 @@ namespace BlockPuzzle.Core
                     Combo = 0;
             }
         }
+
+        public Score Copy() => (Score)MemberwiseClone();
     }
 }
