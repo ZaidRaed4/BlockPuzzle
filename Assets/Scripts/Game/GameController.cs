@@ -12,6 +12,7 @@ namespace BlockPuzzle.Game
         private const string CoinsKey = "Coins";
         private const int StartCoins = 100;
         private const int CoinsPerLine = 5;
+        private const int RerollPrice = 50;
 
         [SerializeField] private StartView startView;
         [SerializeField] private GridView gridView;
@@ -22,6 +23,7 @@ namespace BlockPuzzle.Game
         [SerializeField] private SoundPlayer soundPlayer;
         [SerializeField] private SettingsView settingsView;
         [SerializeField] private PauseView pauseView;
+        [SerializeField] private PowerUpButton rerollButton;
 
         private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
@@ -37,6 +39,8 @@ namespace BlockPuzzle.Game
             scoreView.ShowHighScore(_highScore);
             _bank = new Bank(PlayerPrefs.GetInt(CoinsKey, StartCoins));
             scoreView.ShowCoins(_bank.Coins);
+            rerollButton.ShowPrice(RerollPrice);
+            rerollButton.Clicked += OnRerollClicked;
             startView.PlayClicked += StartGame;
             gameOverView.RestartClicked += StartGame;
             pauseView.RestartClicked += StartGame;
@@ -182,6 +186,19 @@ namespace BlockPuzzle.Game
             PlayerPrefs.SetInt(CoinsKey, _bank.Coins);
             PlayerPrefs.Save();
             scoreView.ShowCoins(_bank.Coins);
+        }
+
+        private void OnRerollClicked()
+        {
+            if (!_bank.TrySpend(RerollPrice))
+                return;
+
+            UpdateCoins();
+            ClearTray();
+            SpawnShapes();
+
+            if (!AnyShapeFits())
+                gameOverView.Show(_score.Value);
         }
     }
 }
