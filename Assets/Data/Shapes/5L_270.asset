@@ -12,4 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bb07942ecabc02499fe8f1bdb7ed07d, type: 3}
   m_Name: 5L_270
   m_EditorClassIdentifier: Assembly-CSharp::BlockPuzzle.Core.ShapeData
-  pattern: "    X\n    X\nXXX"
+  pattern: '..X
+
+    ..X
+
+    XXX'
