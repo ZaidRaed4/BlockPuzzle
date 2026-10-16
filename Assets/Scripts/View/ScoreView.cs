@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace BlockPuzzle.View
@@ -8,6 +9,7 @@ namespace BlockPuzzle.View
         [SerializeField] private TMP_Text label;
         [SerializeField] private TMP_Text comboLabel;
         [SerializeField] private TMP_Text highScoreLabel;
+        [SerializeField] private TMP_Text coinsLabel;
 
         public void Show(int score, int combo)
         {
@@ -18,6 +20,11 @@ namespace BlockPuzzle.View
         public void ShowHighScore(int highScore)
         {
             highScoreLabel.text = highScore.ToString();
+        }
+
+        public void ShowCoins(int coins)
+        {
+            coinsLabel.text = coins.ToString();
         }
     }
 }

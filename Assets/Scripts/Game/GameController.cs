@@ -9,6 +9,9 @@ namespace BlockPuzzle.Game
     {
         private const int ShapesPerTurn = 3;
         private const string HighScoreKey = "HighScore";
+        private const string CoinsKey = "Coins";
+        private const int StartCoins = 100;
+        private const int CoinsPerLine = 5;
 
         [SerializeField] private StartView startView;
         [SerializeField] private GridView gridView;
@@ -24,6 +27,7 @@ namespace BlockPuzzle.Game
         private GridBoard _grid;
         private Score _score;
         private int _highScore;
+        private Bank _bank;
 
         private void Start()
         {
@@ -31,6 +35,8 @@ namespace BlockPuzzle.Game
             gridView.Build(_grid);
             _highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
             scoreView.ShowHighScore(_highScore);
+            _bank = new Bank(PlayerPrefs.GetInt(CoinsKey, StartCoins));
+            scoreView.ShowCoins(_bank.Coins);
             startView.PlayClicked += StartGame;
             gameOverView.RestartClicked += StartGame;
             pauseView.RestartClicked += StartGame;
@@ -121,6 +127,13 @@ namespace BlockPuzzle.Game
                 _score.AddPlacement(view.Shape.Cells.Count, lines);
                 scoreView.Show(_score.Value, _score.Combo);
                 UpdateHighScore();
+
+                if (lines > 0)
+                {
+                    _bank.Add(lines * CoinsPerLine);
+                    UpdateCoins();
+                }
+
                 _trayShapes.Remove(view);
                 Destroy(view.gameObject);
 
@@ -162,6 +175,13 @@ namespace BlockPuzzle.Game
             PlayerPrefs.SetInt(HighScoreKey, _highScore);
             PlayerPrefs.Save();
             scoreView.ShowHighScore(_highScore);
+        }
+
+        private void UpdateCoins()
+        {
+            PlayerPrefs.SetInt(CoinsKey, _bank.Coins);
+            PlayerPrefs.Save();
+            scoreView.ShowCoins(_bank.Coins);
         }
     }
 }
