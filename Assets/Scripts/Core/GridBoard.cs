@@ -51,6 +51,33 @@ namespace BlockPuzzle.Core
             return false;
         }
 
+        public bool TryFindBestPlacement(IReadOnlyList<Vector2Int> cells, out Vector2Int bestOrigin, out int bestCleared)
+        {
+            bestOrigin = Vector2Int.zero;
+            bestCleared = -1;
+
+            for (int y = 0; y < Size; y++)
+            {
+                for (int x = 0; x < Size; x++)
+                {
+                    var origin = new Vector2Int(x, y);
+
+                    if (!CanPlace(cells, origin))
+                        continue;
+
+                    int cleared = CellsClearedBy(cells, origin).Count;
+
+                    if (cleared > bestCleared)
+                    {
+                        bestCleared = cleared;
+                        bestOrigin = origin;
+                    }
+                }
+            }
+
+            return bestCleared >= 0;
+        }
+
         public bool TryPlace(IReadOnlyList<Vector2Int> cells, Vector2Int origin)
         {
             if (!CanPlace(cells, origin))

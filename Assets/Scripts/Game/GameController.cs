@@ -12,7 +12,8 @@ namespace BlockPuzzle.Game
         private const string CoinsKey = "Coins";
         private const int StartCoins = 100;
         private const int CoinsPerLine = 5;
-        private const int RerollPrice = 50;
+        private const int RerollPrice = 40;
+        private const int HintPrice = 50;
 
         [SerializeField] private StartView startView;
         [SerializeField] private GridView gridView;
@@ -24,6 +25,7 @@ namespace BlockPuzzle.Game
         [SerializeField] private SettingsView settingsView;
         [SerializeField] private PauseView pauseView;
         [SerializeField] private PowerUpButton rerollButton;
+        [SerializeField] private PowerUpButton hintButton;
 
         private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
@@ -35,15 +37,23 @@ namespace BlockPuzzle.Game
         {
             _grid = new GridBoard();
             gridView.Build(_grid);
+            
             _highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
             scoreView.ShowHighScore(_highScore);
+            
             _bank = new Bank(PlayerPrefs.GetInt(CoinsKey, StartCoins));
             scoreView.ShowCoins(_bank.Coins);
+            
             rerollButton.ShowPrice(RerollPrice);
             rerollButton.Clicked += OnRerollClicked;
+            
+            hintButton.ShowPrice(HintPrice);
+            hintButton.Clicked += OnHintClicked;
+
             startView.PlayClicked += StartGame;
             gameOverView.RestartClicked += StartGame;
             pauseView.RestartClicked += StartGame;
+
             startView.SettingsClicked += OnSettingsClicked;
             settingsView.SoundClicked += OnSoundClicked;
             pauseView.HomeClicked += GoHome;
@@ -199,6 +209,30 @@ namespace BlockPuzzle.Game
 
             if (!AnyShapeFits())
                 gameOverView.Show(_score.Value);
+        }
+
+        private void OnHintClicked()
+        {
+            ShapeView bestView = null;
+            Vector2Int bestOrigin = Vector2Int.zero;
+            int bestCleared = -1;
+
+            foreach (ShapeView view in _trayShapes)
+            {
+                if (_grid.TryFindBestPlacement(view.Shape.Cells, out Vector2Int origin, out int cleared) && cleared > bestCleared)
+                {
+                    bestView = view;
+                    bestOrigin = origin;
+                    bestCleared = cleared;
+                }
+            }
+
+            if (bestView == null || !_bank.TrySpend(HintPrice))
+                return;
+
+            UpdateCoins();
+            IReadOnlyList<Vector2Int> clearCells = _grid.CellsClearedBy(bestView.Shape.Cells, bestOrigin);
+            gridView.ShowPreview(bestView.Shape.Cells, bestOrigin, bestView.BlockSprite, clearCells);
         }
     }
 }
