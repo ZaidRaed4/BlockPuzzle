@@ -204,6 +204,7 @@ namespace BlockPuzzle.Game
                 return;
 
             UpdateCoins();
+            gridView.ClearPreview();
             ClearTray();
             SpawnShapes();
 
