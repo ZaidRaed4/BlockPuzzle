@@ -2,6 +2,7 @@ using BlockPuzzle.Core;
 using BlockPuzzle.View;
 using UnityEngine;
 using System.Collections.Generic;
+using BlockPuzzle.Ads;
 
 namespace BlockPuzzle.Game
 {
@@ -15,6 +16,7 @@ namespace BlockPuzzle.Game
         private const int RerollPrice = 1;
         private const int HintPrice = 1;
         private const int UndoPrice = 1;
+        private const int AdLinesCleared = 2;
 
         [SerializeField] private StartView startView;
         [SerializeField] private GridView gridView;
@@ -28,6 +30,7 @@ namespace BlockPuzzle.Game
         [SerializeField] private PowerUpButton rerollButton;
         [SerializeField] private PowerUpButton hintButton;
         [SerializeField] private PowerUpButton undoButton;
+        [SerializeField] private AdPlayer adPlayer;
 
         private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
@@ -35,6 +38,7 @@ namespace BlockPuzzle.Game
         private int _highScore;
         private Bank _bank;
         private LastMove _lastMove;
+        private bool _adUsed;
 
         private void Start()
         {
@@ -59,6 +63,7 @@ namespace BlockPuzzle.Game
             startView.PlayClicked += StartGame;
             gameOverView.RestartClicked += StartGame;
             pauseView.RestartClicked += StartGame;
+            gameOverView.WatchAdClicked += OnWatchAdClicked;
 
             startView.SettingsClicked += OnSettingsClicked;
             settingsView.SoundClicked += OnSoundClicked;
@@ -76,6 +81,8 @@ namespace BlockPuzzle.Game
 
             _score = new Score();
             scoreView.Show(_score.Value, _score.Combo);
+
+            _adUsed = false;
 
             ClearLastMove();
             ClearTray();
@@ -174,7 +181,7 @@ namespace BlockPuzzle.Game
                     SpawnShapes();
 
                 if (!AnyShapeFits())
-                    gameOverView.Show(_score.Value);
+                    ShowGameOver();
             }
             else
             {
@@ -229,7 +236,7 @@ namespace BlockPuzzle.Game
             SpawnShapes();
 
             if (!AnyShapeFits())
-                gameOverView.Show(_score.Value);
+                ShowGameOver();
         }
 
         private void OnHintClicked()
@@ -274,6 +281,40 @@ namespace BlockPuzzle.Game
             _lastMove.Shape.ReturnHome();
             _trayShapes.Add(_lastMove.Shape);
             _lastMove = null;
+        }
+
+        private void ShowGameOver()
+        {
+            gameOverView.Show(_score.Value, !_adUsed && adPlayer.IsReady);
+        }
+
+        private void OnWatchAdClicked()
+        {
+            if (_adUsed)
+                return;
+
+            adPlayer.TryShow(ContinueAfterAd);
+        }
+
+        private void ContinueAfterAd()
+        {
+            _adUsed = true;
+            ClearLastMove();
+
+            var cleared = new List<Vector2Int>(_grid.ClearFullestLines(AdLinesCleared));
+
+            while (!AnyShapeFits())
+            {
+                IReadOnlyList<Vector2Int> more = _grid.ClearFullestLines(1);
+
+                if (more.Count == 0)
+                    break;
+
+                cleared.AddRange(more);
+            }
+
+            gridView.ClearCells(cleared, new Vector2Int(_grid.Size / 2, _grid.Size / 2));
+            gameOverView.Hide();
         }
 
         private void ClearLastMove()

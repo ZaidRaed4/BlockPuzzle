@@ -9,17 +9,21 @@ namespace BlockPuzzle.View
     {
         [SerializeField] private TMP_Text scoreLabel;
         [SerializeField] private Button restartButton;
+        [SerializeField] private Button watchAdButton;
 
         public event Action RestartClicked;
+        public event Action WatchAdClicked;
 
         private void Awake()
         {
             restartButton.onClick.AddListener(OnRestartButton);
+            watchAdButton.onClick.AddListener(OnWatchAdButton);
         }
 
-        public void Show(int score)
+        public void Show(int score, bool canWatchAd)
         {
             scoreLabel.text = $"Score: {score}";
+            watchAdButton.gameObject.SetActive(canWatchAd);
             gameObject.SetActive(true);
         }
 
@@ -31,6 +35,10 @@ namespace BlockPuzzle.View
         private void OnRestartButton()
         {
             RestartClicked?.Invoke();
+        }
+        private void OnWatchAdButton()
+        {
+            WatchAdClicked?.Invoke();
         }
     }
 }

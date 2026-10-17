@@ -116,6 +116,43 @@ namespace BlockPuzzle.Core
             return cleared;
         }
 
+        public IReadOnlyList<Vector2Int> ClearFullestLines(int count)
+        {
+            var lines = new List<List<Vector2Int>>();
+
+            for (int i = 0; i < Size; i++)
+            {
+                var row = new List<Vector2Int>();
+                var column = new List<Vector2Int>();
+
+                for (int j = 0; j < Size; j++)
+                {
+                    row.Add(new Vector2Int(j, i));
+                    column.Add(new Vector2Int(i, j));
+                }
+
+                lines.Add(row);
+                lines.Add(column);
+            }
+
+            lines.Sort((a, b) => FilledIn(b).CompareTo(FilledIn(a)));
+
+            var cleared = new List<Vector2Int>();
+
+            for (int l = 0; l < count && l < lines.Count; l++)
+            {
+                foreach (Vector2Int cell in lines[l])
+                {
+                    if (!IsFilled(cell))
+                        continue;
+
+                    _filled[cell.x, cell.y] = false;
+                    cleared.Add(cell);
+                }
+            }
+
+            return cleared;
+        }
 
         private List<Vector2Int> FullLineCells(out int lines)
         {
@@ -171,6 +208,19 @@ namespace BlockPuzzle.Core
             }
 
             return true;
+        }
+
+        private int FilledIn(List<Vector2Int> line)
+        {
+            int count = 0;
+
+            foreach (Vector2Int cell in line)
+            {
+                if (IsFilled(cell))
+                    count++;
+            }
+
+            return count;
         }
 
         private void SetCells(IReadOnlyList<Vector2Int> cells, Vector2Int origin, bool filled)
