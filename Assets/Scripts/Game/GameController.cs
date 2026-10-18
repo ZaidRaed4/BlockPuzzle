@@ -104,9 +104,34 @@ namespace BlockPuzzle.Game
         private ShapeData[] PickRandomShapes()
         {
             var picked = new ShapeData[ShapesPerTurn];
+            bool anyfits = false;
+
             for (int i = 0; i < picked.Length; i++)
+            {
                 picked[i] = shapes[Random.Range(0, shapes.Length)];
+
+            if (_grid.CanPlaceAnywhere(picked[i].Cells))
+                anyfits = true;
+            }
+
+            if (!anyfits)
+                MakeOneShapeFit(picked);
+
             return picked;
+        }
+
+        private void MakeOneShapeFit(ShapeData[] picked)
+        {
+            var fitting = new List<ShapeData>();
+            
+            foreach(ShapeData shape in shapes)
+            {
+                if (_grid.CanPlaceAnywhere(shape.Cells))
+                    fitting.Add(shape);
+            }
+
+            if (fitting.Count > 0)
+                picked[Random.Range(0, picked.Length)] = fitting[Random.Range(0, fitting.Count)];
         }
 
         private void SpawnShapes()
@@ -120,7 +145,7 @@ namespace BlockPuzzle.Game
         }
 
         private bool AnyShapeFits()
-        {
+        {   
             foreach (ShapeView view in _trayShapes)
             {
                 if (_grid.CanPlaceAnywhere(view.Shape.Cells))
