@@ -80,6 +80,19 @@ namespace BlockPuzzle.View
             return new Vector2Int(x, y);
         }
 
+        public Vector3 CellsCenter(IReadOnlyList<Vector2Int> cells, Vector2Int origin)
+        {
+            Vector3 sum = Vector3.zero;
+
+            foreach (Vector2Int cell in cells)
+            {
+                RectTransform rect = _cells[origin.x + cell.x, origin.y + cell.y].rectTransform;
+                sum += rect.TransformPoint(rect.rect.center);
+            }
+
+            return sum / cells.Count;
+        }
+
         public void ShowPreview(IReadOnlyList<Vector2Int> cells, Vector2Int origin, Sprite sprite, IReadOnlyList<Vector2Int> clearCells)
         {
             ClearPreview();

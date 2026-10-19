@@ -31,6 +31,7 @@ namespace BlockPuzzle.Game
         [SerializeField] private PowerUpButton hintButton;
         [SerializeField] private PowerUpButton undoButton;
         [SerializeField] private AdPlayer adPlayer;
+        [SerializeField] private ScorePopupView scorePopup;
 
         private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
@@ -186,7 +187,7 @@ namespace BlockPuzzle.Game
                 gridView.FillCells(view.Shape.Cells, origin, view.BlockSprite);
                 soundPlayer.PlayPlace();
                 gridView.ClearCells(_grid.ClearFullLines(out int lines), origin);
-                _score.AddPlacement(view.Shape.Cells.Count, lines);
+                int points = _score.AddPlacement(view.Shape.Cells.Count, lines);
                 scoreView.Show(_score.Value, _score.Combo);
                 UpdateHighScore();
 
@@ -194,6 +195,7 @@ namespace BlockPuzzle.Game
                 {
                     _bank.Add(lines * CoinsPerLine);
                     UpdateCoins();
+                    scorePopup.Show(points, gridView.CellsCenter(view.Shape.Cells, origin));
                 }
 
                 _trayShapes.Remove(view);

@@ -11,8 +11,9 @@ namespace BlockPuzzle.Core
         public int Value { get; private set; }
         public int Combo { get; private set; }
 
-        public void AddPlacement(int blocks, int lines)
+        public int AddPlacement(int blocks, int lines)
         {
+            int before = Value;
             Value += blocks * PointsPerBlock;
 
             if (lines > 0)
@@ -28,6 +29,8 @@ namespace BlockPuzzle.Core
                 if (_movesWithoutClear >= ComboGraceMoves)
                     Combo = 0;
             }
+
+            return Value - before;
         }
 
         public Score Copy() => (Score)MemberwiseClone();
