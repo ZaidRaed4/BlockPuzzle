@@ -1,36 +1,80 @@
 # Blockout
 
-An 8x8 block puzzle for mobile, made in unity.
-drag three shapes onto the grid, clear a full row or column and score points
+An 8x8 block puzzle for Android, made in Unity.
+Drag shapes onto the grid, clear full rows or columns, score points.
+
+## How to play
+
+- Drag a shape onto the grid
+- Fill a row or column → it clears
+- Use all 3 shapes → 3 new ones
+- No shape fits → game over
+
+## Features
+
+**Core**
+- 8x8 grid, 3 shapes per turn
+- Drag and drop with preview and snap
+- Row + column clears
+- Score + combo
+- Start, game over, restart
+
+**Bonus**
+- High score
+- Sound + settings
+- Pause menu
+- Line-clear animation
+- Own UI art
+- Arabic + English
+
+**Power-ups**
+
+| Power-up | What it does |
+|---|---|
+| Reroll | 3 new shapes |
+| Hint | shows a good move |
+| Undo | takes back the last move |
+| Watch Ad | on game over: clears 2 lines, keep playing (once per game) |
+
+Power-ups cost coins. Coins come from clearing lines.
 
 ## How I built it
 
--Game logic separate from the UI
-logic lives separately than visuals and a game controller script connects them both.
+### Logic separate from UI
 
-1. Scripts/Core : pure C# logic and rules with no visuals.
-2. Scripts/View : UI scripts drawing everything and reporting player input.
-3. Script/GameController : listens to the views, checks with Core classes, and tells views what show.
+| Folder | Job |
+|---|---|
+| `Core` | game rules, plain C#, no visuals |
+| `View` | draws things, reports input |
+| `Game` | GameController connects Core and View |
+| `Ads` | ad code in one place |
 
--Shapes are data
-Each shape is a scriptable object with a text pattern of "X"s
+### Shapes are data
+- Each shape is a ScriptableObject with a text pattern of `X`s
+- New shape = new asset, no code
 
--Drag and Drop
-Uses unity pointer events. The shape grows and floats above the finger. While dragging, the grid shows where it will land and which lines will clear. It snaps when it fits and goes back to the tray when it doesn't.
+### Drag and drop
+- Unity pointer events
+- Grid shows where the shape lands and which lines will clear
+- Snaps when it fits, goes back to the tray when it doesn't
 
--Rules
-Rows and columns can clear at the same time. 
-*Earn 1 point for ever block in the placed shape.
-*Line Bonus = 10 * Line^2 * combo
-*Each clear raises the combo by 1
+### Scoring
+- +1 per block
+- Line bonus = `10 × lines² × combo`
+- Each clear raises the combo
 
--Bonus
-Highscore || Place Sound Effect || Settings Option || Pause Menu || Line-Clear Animation || Game UI(instead of placeholders)
+### Extras
+- New shapes always include at least one that fits
+- Ads: Google test ads
+- Arabic: Unity Localization + RTL TextMeshPro
+- Saved with PlayerPrefs: high score, coins, sound, language
+
+## Note
+
+Prices are set very low on purpose, so every power-up is easy to try.
 
 ## What I would improve with more time
 
-- Add Arabic Text
 - More animations
-- Fairer shape picking
 - Better UI art
-- More player engagment
+- More player engagement
