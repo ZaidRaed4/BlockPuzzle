@@ -10,6 +10,28 @@
       },
       "url": "https://package.openupm.com"
     },
+    "com.google.external-dependency-manager": {
+      "version": "file:com.google.external-dependency-manager",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "com.google.firebase.analytics": {
+      "version": "file:../LocalPackages/com.google.firebase.analytics-14.0.0.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.google.firebase.app": "14.0.0"
+      }
+    },
+    "com.google.firebase.app": {
+      "version": "file:../LocalPackages/com.google.firebase.app-14.0.0.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.google.external-dependency-manager": "1.2.190"
+      }
+    },
     "com.nosuchstudio.rtltmpro": {
       "version": "4.0.0",
       "depth": 0,

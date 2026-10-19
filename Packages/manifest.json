@@ -1,6 +1,8 @@
 {
   "dependencies": {
     "com.google.ads.mobile": "11.6.0",
+    "com.google.firebase.analytics": "file:../LocalPackages/com.google.firebase.analytics-14.0.0.tgz",
+    "com.google.firebase.app": "file:../LocalPackages/com.google.firebase.app-14.0.0.tgz",
     "com.nosuchstudio.rtltmpro": "4.0.0",
     "com.unity.2d.animation": "16.0.1",
     "com.unity.2d.aseprite": "6.0.0",

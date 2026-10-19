@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "882542014835",
+    "project_id": "blockout-24fdb",
+    "storage_bucket": "blockout-24fdb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:882542014835:android:4cfeae6adcb9a29bc35506",
+        "android_client_info": {
+          "package_name": "com.zaidraed.blockpuzzle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4YZQR3TWeSHV9_O2XCRI1PuMTCX1w3F4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
