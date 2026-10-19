@@ -26,6 +26,8 @@ Drag shapes onto the grid, clear full rows or columns, score points.
 - Line-clear animation
 - Own UI art
 - Arabic + English
+- Score popup
+- Firebase Analytics
 
 **Power-ups**
 
@@ -48,6 +50,7 @@ Power-ups cost coins. Coins come from clearing lines.
 | `View` | draws things, reports input |
 | `Game` | GameController connects Core and View |
 | `Ads` | ad code in one place |
+| `Analytics` | Firebase events in one place |
 
 ### Shapes are data
 - Each shape is a ScriptableObject with a text pattern of `X`s
@@ -68,6 +71,20 @@ Power-ups cost coins. Coins come from clearing lines.
 - Ads: Google test ads
 - Arabic: Unity Localization + RTL TextMeshPro
 - Saved with PlayerPrefs: high score, coins, sound, language
+
+### Analytics (Firebase)
+
+| Event | When |
+|---|---|
+| `game_start` | Play / Restart |
+| `game_over` | score, high score |
+| `lines_cleared` | lines, combo |
+| `spend_virtual_currency` | Reroll / Hint / Undo |
+| `ad_continue` | after Watch Ad |
+| `language_change` | Settings → Language |
+
+- Only sends from a device, not the Editor
+- Errors are caught, so analytics can't break the game
 
 ## Note
 
