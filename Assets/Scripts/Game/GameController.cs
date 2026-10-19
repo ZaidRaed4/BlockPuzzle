@@ -3,6 +3,7 @@ using BlockPuzzle.View;
 using UnityEngine;
 using System.Collections.Generic;
 using BlockPuzzle.Ads;
+using BlockPuzzle.Analytics;
 
 namespace BlockPuzzle.Game
 {
@@ -32,6 +33,7 @@ namespace BlockPuzzle.Game
         [SerializeField] private PowerUpButton undoButton;
         [SerializeField] private AdPlayer adPlayer;
         [SerializeField] private ScorePopupView scorePopup;
+        [SerializeField] private GameAnalytics analytics;
 
         private readonly List<ShapeView> _trayShapes = new List<ShapeView>();
         private GridBoard _grid;
@@ -68,6 +70,7 @@ namespace BlockPuzzle.Game
 
             startView.SettingsClicked += OnSettingsClicked;
             settingsView.SoundClicked += OnSoundClicked;
+            settingsView.LanguageChanged += analytics.LogLanguageChange;
             pauseView.HomeClicked += GoHome;
 
             gameOverView.Hide();
@@ -92,6 +95,8 @@ namespace BlockPuzzle.Game
             gameOverView.Hide();
             startView.Hide();
             pauseView.Hide();
+
+            analytics.LogGameStart();
         }
 
         private void ClearTray()
@@ -196,6 +201,7 @@ namespace BlockPuzzle.Game
                     _bank.Add(lines * CoinsPerLine);
                     UpdateCoins();
                     scorePopup.Show(points, gridView.CellsCenter(view.Shape.Cells, origin));
+                    analytics.LogLinesCleared(lines, _score.Combo);
                 }
 
                 _trayShapes.Remove(view);
@@ -257,6 +263,7 @@ namespace BlockPuzzle.Game
                 return;
 
             UpdateCoins();
+            analytics.LogPowerUp("reroll", RerollPrice);
             gridView.ClearPreview();
             ClearLastMove();
             ClearTray();
@@ -286,6 +293,7 @@ namespace BlockPuzzle.Game
                 return;
 
             UpdateCoins();
+            analytics.LogPowerUp("hint", HintPrice);
             IReadOnlyList<Vector2Int> clearCells = _grid.CellsClearedBy(bestView.Shape.Cells, bestOrigin);
             gridView.ShowPreview(bestView.Shape.Cells, bestOrigin, bestView.BlockSprite, clearCells);
         }
@@ -296,6 +304,7 @@ namespace BlockPuzzle.Game
                 return;
 
             UpdateCoins();
+            analytics.LogPowerUp("undo", UndoPrice);
             _grid = _lastMove.Grid;
             _score = _lastMove.Score;
             gridView.SetSprites(_lastMove.Sprites);
@@ -313,6 +322,7 @@ namespace BlockPuzzle.Game
         private void ShowGameOver()
         {
             gameOverView.Show(_score.Value, !_adUsed && adPlayer.IsReady);
+            analytics.LogGameOver(_score.Value, _highScore);
         }
 
         private void OnWatchAdClicked()
@@ -326,6 +336,7 @@ namespace BlockPuzzle.Game
         private void ContinueAfterAd()
         {
             _adUsed = true;
+            analytics.LogAdContinue();
             ClearLastMove();
 
             var cleared = new List<Vector2Int>(_grid.ClearFullestLines(AdLinesCleared));

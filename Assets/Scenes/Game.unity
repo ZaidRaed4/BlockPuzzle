@@ -159,8 +159,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Combo x{0}
-  m_isRightToLeft: 0
+  m_text: "\uFEDB\uFEEE\uFEE3\uFE92\uFEEE }0{x"
+  m_isRightToLeft: 1
   m_fontAsset: {fileID: 11400000, guid: 56dcb2144070f4246a10e154ce2bdb26, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c95eb523e29cff34caa17336f4e72fab, type: 2}
   m_fontSharedMaterials: []
@@ -3918,8 +3918,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: High Score
-  m_isRightToLeft: 0
+  m_text: "\uFE83\uFECB\uFEE0\uFEF0 \uFEE7\uFE98\uFEF4\uFEA0\uFE94"
+  m_isRightToLeft: 1
   m_fontAsset: {fileID: 11400000, guid: 56dcb2144070f4246a10e154ce2bdb26, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c95eb523e29cff34caa17336f4e72fab, type: 2}
   m_fontSharedMaterials: []
@@ -4337,6 +4337,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b90edc7103f698c49999d2863961c02d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockPuzzle.View.ArabicText
+--- !u!1 &869819135
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 869819137}
+  - component: {fileID: 869819136}
+  m_Layer: 0
+  m_Name: Analytics
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &869819136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 869819135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2753027fa016619459d79e4d5e6c7f5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockPuzzle.Analytics.GameAnalytics
+--- !u!4 &869819137
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 869819135}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 395.38864, y: 892.0046, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &875576030
 GameObject:
   m_ObjectHideFlags: 0
@@ -6043,6 +6087,7 @@ MonoBehaviour:
   undoButton: {fileID: 875576032}
   adPlayer: {fileID: 717321579}
   scorePopup: {fileID: 1903894428}
+  analytics: {fileID: 869819136}
 --- !u!4 &1199675791
 Transform:
   m_ObjectHideFlags: 0
@@ -6376,8 +6421,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SETTINGS
-  m_isRightToLeft: 0
+  m_text: "\uFE8D\uFEF9\uFECB\uFEAA\uFE8D\uFEA9\uFE8D\uFE95"
+  m_isRightToLeft: 1
   m_fontAsset: {fileID: 11400000, guid: 56dcb2144070f4246a10e154ce2bdb26, type: 2}
   m_sharedMaterial: {fileID: 3517999000583280161, guid: 56dcb2144070f4246a10e154ce2bdb26, type: 2}
   m_fontSharedMaterials: []
@@ -9888,3 +9933,4 @@ SceneRoots:
   - {fileID: 1199675791}
   - {fileID: 1579297798}
   - {fileID: 717321580}
+  - {fileID: 869819137}

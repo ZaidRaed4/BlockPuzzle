@@ -14,6 +14,7 @@ namespace BlockPuzzle.View
         [SerializeField] private Button languageButton;
 
         public event Action SoundClicked;
+        public event Action<string> LanguageChanged;
 
         private void Awake()
         {
@@ -48,6 +49,7 @@ namespace BlockPuzzle.View
             var locales = LocalizationSettings.AvailableLocales.Locales;
             int next = (locales.IndexOf(LocalizationSettings.SelectedLocale) + 1) % locales.Count;
             LocalizationSettings.SelectedLocale = locales[next];
+            LanguageChanged?.Invoke(locales[next].Identifier.Code);
         }
 
     }
