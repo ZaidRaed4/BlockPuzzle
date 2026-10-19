@@ -2,6 +2,7 @@ using Firebase;
 using Firebase.Analytics;
 using Firebase.Extensions;
 using UnityEngine;
+using System;
 
 namespace BlockPuzzle.Analytics
 {
@@ -11,6 +12,9 @@ namespace BlockPuzzle.Analytics
 
         private void Start()
         {
+            if (Application.isEditor)
+                return;
+
             FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task =>
             {
                 _ready = task.IsCompletedSuccessfully && task.Result == DependencyStatus.Available;
@@ -62,7 +66,15 @@ namespace BlockPuzzle.Analytics
             if (!_ready)
                 return;
 
-            FirebaseAnalytics.LogEvent(eventName, parameters);
+            try
+            {
+                FirebaseAnalytics.LogEvent(eventName, parameters);
+            }
+            catch (Exception e)
+            {
+                _ready = false;
+                Debug.LogWarning("Analytics turned off: " + e.Message);
+            }
         }
     }
 }
