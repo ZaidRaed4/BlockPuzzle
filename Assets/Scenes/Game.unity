@@ -6042,6 +6042,7 @@ MonoBehaviour:
   hintButton: {fileID: 2074740435}
   undoButton: {fileID: 875576032}
   adPlayer: {fileID: 717321579}
+  scorePopup: {fileID: 1903894428}
 --- !u!4 &1199675791
 Transform:
   m_ObjectHideFlags: 0
