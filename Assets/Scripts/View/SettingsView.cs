@@ -1,15 +1,15 @@
 using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Components;
 
 namespace BlockPuzzle.View
 {
     public class SettingsView : MonoBehaviour
     {
         [SerializeField] private Button soundButton;
-        [SerializeField] private TMP_Text soundLabel;
+        [SerializeField] private LocalizeStringEvent soundText;
         [SerializeField] private Button closeButton;
         [SerializeField] private Button languageButton;
 
@@ -30,7 +30,7 @@ namespace BlockPuzzle.View
 
         public void ShowSound(bool soundOn)
         {
-            soundLabel.text = soundOn ? "SOUND: ON" : "SOUND: OFF";
+            soundText.StringReference.TableEntryReference = soundOn ? "SOUND_ON" : "SOUND_OFF";
         }
 
         public void Hide()

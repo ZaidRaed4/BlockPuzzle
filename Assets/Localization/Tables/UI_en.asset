@@ -54,6 +54,22 @@ MonoBehaviour:
     m_Localized: 'LANGUAGE: ENGLISH'
     m_Metadata:
       m_Items: []
+  - m_Id: 268232225124352
+    m_Localized: 'SOUND: ON'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 268232292233216
+    m_Localized: 'SOUND: OFF'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 268232292233217
+    m_Localized: 'Score: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 268232292233218
+    m_Localized: Combo x{0}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

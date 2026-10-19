@@ -1,13 +1,13 @@
 using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization.Components;
 
 namespace BlockPuzzle.View
 {
     public class GameOverView : MonoBehaviour
     {
-        [SerializeField] private TMP_Text scoreLabel;
+        [SerializeField] private LocalizeStringEvent scoreText;
         [SerializeField] private Button restartButton;
         [SerializeField] private Button watchAdButton;
 
@@ -22,7 +22,8 @@ namespace BlockPuzzle.View
 
         public void Show(int score, bool canWatchAd)
         {
-            scoreLabel.text = $"Score: {score}";
+            scoreText.StringReference.Arguments = new object[] { score };
+            scoreText.RefreshString();
             watchAdButton.gameObject.SetActive(canWatchAd);
             gameObject.SetActive(true);
         }

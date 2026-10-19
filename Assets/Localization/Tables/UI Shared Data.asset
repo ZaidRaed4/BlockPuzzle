@@ -51,6 +51,22 @@ MonoBehaviour:
     m_Key: LANGUAGE
     m_Metadata:
       m_Items: []
+  - m_Id: 268232225124352
+    m_Key: SOUND_ON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 268232292233216
+    m_Key: SOUND_OFF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 268232292233217
+    m_Key: FINAL_SCORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 268232292233218
+    m_Key: COMBO
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

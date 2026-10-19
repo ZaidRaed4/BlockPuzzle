@@ -1,20 +1,22 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Localization.Components;
 
 namespace BlockPuzzle.View
 {
     public class ScoreView : MonoBehaviour
     {
         [SerializeField] private TMP_Text label;
-        [SerializeField] private TMP_Text comboLabel;
+        [SerializeField] private LocalizeStringEvent comboText;
         [SerializeField] private TMP_Text highScoreLabel;
         [SerializeField] private TMP_Text coinsLabel;
 
         public void Show(int score, int combo)
         {
             label.text = score.ToString();
-            comboLabel.text = combo >= 2 ? $"Combo x{combo}" : "";
+            comboText.StringReference.Arguments = new object[] { combo };
+            comboText.RefreshString();
+            comboText.gameObject.SetActive(combo >= 2);
         }
 
         public void ShowHighScore(int highScore)
