@@ -11,15 +11,21 @@ namespace BlockPuzzle.View
 
         public IReadOnlyList<ShapeView> ShowShapes(IReadOnlyList<ShapeData> shapes)
         {
-            int count = Mathf.Min(slots.Length, shapes.Count);
             var views = new List<ShapeView>();
-            for (int i = 0; i < count; i++)
+            int next = 0;
+
+            foreach (RectTransform slot in slots)
             {
-                ShapeView view = Instantiate(shapeViewPrefab, slots[i]);
-                view.Show(shapes[i]);
+                if (slot.childCount > 0 || next == shapes.Count)
+                    continue;
+
+                ShapeView view = Instantiate(shapeViewPrefab, slot);
+                view.Show(shapes[next]);
                 views.Add(view);
+                next++;
             }
-            return (views);
+
+            return views;
         }
     }
 }

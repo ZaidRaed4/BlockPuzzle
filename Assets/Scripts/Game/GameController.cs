@@ -102,14 +102,17 @@ namespace BlockPuzzle.Game
         private void ClearTray()
         {
             foreach (ShapeView view in _trayShapes)
+            {
+                view.transform.SetParent(null);
                 Destroy(view.gameObject);
+            }
 
             _trayShapes.Clear();
         }
 
-        private ShapeData[] PickRandomShapes()
+        private ShapeData[] PickRandomShapes(int count)
         {
-            var picked = new ShapeData[ShapesPerTurn];
+            var picked = new ShapeData[count];
             bool anyfits = false;
 
             for (int i = 0; i < picked.Length; i++)
@@ -142,7 +145,9 @@ namespace BlockPuzzle.Game
 
         private void SpawnShapes()
         {
-            foreach (ShapeView view in trayView.ShowShapes(PickRandomShapes()))
+            int count = ShapesPerTurn - _trayShapes.Count;
+
+            foreach (ShapeView view in trayView.ShowShapes(PickRandomShapes(count)))
             {
                 view.Dragging += OnShapeDragging;
                 view.Dropped += OnShapeDropped;
@@ -266,7 +271,8 @@ namespace BlockPuzzle.Game
             analytics.LogPowerUp("reroll", RerollPrice);
             gridView.ClearPreview();
             ClearLastMove();
-            ClearTray();
+            if (_trayShapes.Count == ShapesPerTurn)
+                ClearTray();
             SpawnShapes();
 
             if (!AnyShapeFits())
