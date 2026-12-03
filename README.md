@@ -94,4 +94,4 @@ Prices are set very low on purpose, so every power-up is easy to try.
 
 - More animations
 - Better UI art
-- More player engagement
+- More player engagement.
